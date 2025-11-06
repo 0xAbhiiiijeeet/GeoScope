@@ -14,7 +14,8 @@ class SupabaseService {
       throw Exception('Supabase has not been initialized. Call initialize() first.');
     }
     return _client!;
-  }
+  }
+
   static Future<void> initialize() async {
     try {
       await dotenv.load(fileName: '.env');
@@ -34,7 +35,8 @@ class SupabaseService {
       print('❌ Error initializing Supabase: $e');
       rethrow;
     }
-  }
+  }
+
   Future<String> saveAnalysisToHistory(ReportModel report) async {
     try {
       final response = await client.from('analysis_history').insert({
@@ -54,7 +56,8 @@ class SupabaseService {
       print('Error saving analysis to history: $e');
       rethrow;
     }
-  }
+  }
+
   Future<List<ReportModel>> getAnalysisHistory({
     int limit = 20,
     int offset = 0,
@@ -84,7 +87,8 @@ class SupabaseService {
       print('Error fetching analysis history: $e');
       return [];
     }
-  }
+  }
+
   Future<void> deleteAnalysis(String id) async {
     try {
       await client.from('analysis_history').delete().eq('id', id);
@@ -92,7 +96,8 @@ class SupabaseService {
       print('Error deleting analysis: $e');
       rethrow;
     }
-  }
+  }
+
   Future<Map<String, dynamic>> callEdgeFunction(
     String functionName,
     Map<String, dynamic> body,
@@ -111,4 +116,4 @@ class SupabaseService {
       rethrow;
     }
   }
-}
+}
